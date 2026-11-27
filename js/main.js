@@ -10,6 +10,16 @@ if (toggle && nav) {
   });
 }
 
+// Card glow follows the cursor (mouse/trackpad only)
+document.querySelectorAll('.card').forEach((card) => {
+  card.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--glow-x', `${e.clientX - r.left}px`);
+    card.style.setProperty('--glow-y', `${e.clientY - r.top}px`);
+  });
+});
+
 // Fade content in as it scrolls into view
 const items = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
